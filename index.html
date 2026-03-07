@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Briznect - The global B2B manufacturing network connecting 125,000+ verified manufacturers, suppliers, and buyers. Post RFQs, find partners, and grow your business." />
+  <meta name="keywords" content="B2B, manufacturing, network, suppliers, buyers, RFQ, trade, business directory" />
+  <meta name="author" content="Briznect" />
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Briznect - B2B Manufacturing Network" />
+  <meta property="og:description" content="Connect with 125,000+ verified manufacturers worldwide. Post RFQs, find partners, grow your business." />
+  <meta property="og:image" content="https://briznect.com/images/og-image.jpg" />
+  <meta property="og:url" content="https://briznect.com" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Briznect - B2B Manufacturing Network" />
+  <meta name="twitter:description" content="Connect with 125,000+ verified manufacturers worldwide." />
+  
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Briznect",
+    "description": "B2B manufacturing network connecting verified manufacturers, suppliers, and buyers",
+    "url": "https://briznect.com",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser"
+  }
+  </script>
+  
+  <title>Briznect – B2B Manufacturing Network</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='url(%23g)'/><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236366F1'/><stop offset='1' stop-color='%238B5CF6'/></linearGradient></defs><text y='26' x='6' font-size='20' font-weight='900' fill='white' font-family='Arial'>B</text></svg>">
+</head>
+<body>
+
+<!-- Animated background grid (landing only) -->
+<div class="landing-bg" id="landing-bg"></div>
+
+<!-- ============================================================
+     NAVIGATION BAR
+     ============================================================ -->
+<nav class="navbar" id="main-navbar" style="display:none;">
+  <div class="nav-logo" onclick="navigate('feed')">
+    <div class="logo-mark">B</div><span class="logo-text">Briz<span style="color:var(--primary)">nect</span></span>
+  </div>
+
+  <div class="nav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search companies, industries, people…" id="global-search" />
+  </div>
+
+  <div class="nav-links">
+    <div class="nav-link" id="nav-feed" onclick="navigate('feed')">
+      <span class="nav-icon">🏠</span>
+      Home
+    </div>
+    <div class="nav-link" id="nav-network" onclick="navigate('network')">
+      <span class="nav-icon">🤝</span>
+      Network
+      <span class="badge">5</span>
+    </div>
+    <div class="nav-link" id="nav-messages" onclick="navigate('messages')">
+      <span class="nav-icon">💬</span>
+      Messages
+      <span class="badge">3</span>
+    </div>
+    <div class="nav-link" id="nav-notifications" onclick="navigate('notifications')">
+      <span class="nav-icon">🔔</span>
+      Alerts
+      <span class="badge">7</span>
+    </div>
+    <div class="nav-link" id="nav-map" onclick="navigate('map')">
+      <span class="nav-icon">🗺️</span>
+      Map
+    </div>
+    <div class="nav-link" id="nav-subscription" onclick="navigate('subscription')">
+      <span class="nav-icon">💎</span>
+      Plans
+    </div>
+    <div class="nav-user" id="nav-profile" onclick="navigate('profile')">
+      <div class="nav-avatar-circle" id="nav-avatar-el">A</div>
+      <span>Me</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE: LANDING
+     ============================================================ -->
+<div class="page active" id="page-landing">
+  <!-- Landing Navbar -->
+  <div class="landing-nav">
+    <div class="nav-logo">
+      <div class="logo-mark">B</div><span class="logo-text">Briz<span style="color:var(--primary)">nect</span></span>
+    </div>
+    <div style="flex:1;"></div>
+    <button class="btn btn-ghost btn-sm" onclick="showAuth('login')">Sign In</button>
+    <button class="btn btn-primary btn-sm" onclick="showAuth('register')">Join Free →</button>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-section">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-badge">
+      <span class="dot"></span>
+      500,000+ Manufacturers Worldwide
+    </div>
+
+    <h1 class="hero-title">
+      Where Manufacturers<br/>
+      <span class="gradient-text">Build Empires Together</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      The world's most powerful B2B manufacturing network. Connect with verified manufacturers, negotiate deals, and unlock global markets.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="showAuth('register')">🚀 Start for Free</button>
+      <button class="btn btn-ghost btn-lg" onclick="showAuth('login')">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-num">500K+</div>
+      <div class="stat-label">Manufacturers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">180+</div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$2.4B+</div>
+      <div class="stat-label">Deals Closed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Industries</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section">
+    <div class="section-label">✦ Platform Features</div>
+    <h2 class="section-title">Everything to grow your<br/>manufacturing business</h2>
+    <p class="section-sub">Purpose-built tools for manufacturers, suppliers, and industrial buyers to connect and close deals.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🏭</div>
+        <h3>Business Profiles</h3>
+        <p>Showcase your manufacturing capabilities, certifications, capacity, and product catalog to potential partners worldwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🤝</div>
+        <h3>Smart Matching</h3>
+        <p>AI-powered partner matching based on industry, capacity, certifications, and business goals. Find the right partner faster.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📊</div>
+        <h3>Market Intelligence</h3>
+        <p>Real-time pricing data, demand signals, and industry reports to stay ahead of market trends and competition.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">💼</div>
+        <h3>Deal Board</h3>
+        <p>Post RFQs, discover joint ventures, and find contract manufacturing opportunities filtered by your industry and capacity.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔒</div>
+        <h3>Verified Businesses</h3>
+        <p>Every business verified with trade certificates, GST/VAT numbers, and factory audit reports for safe, trusted dealing.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">💬</div>
+        <h3>Secure Messaging</h3>
+        <p>Negotiate deals, share catalogs, and collaborate with end-to-end encrypted business messaging and file sharing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Industries -->
+  <div class="industries-section">
+    <div class="section-label" style="margin-bottom:20px;">✦ Industries</div>
+    <h2 class="section-title" style="margin-bottom:12px;">Serving 120+ Manufacturing Industries</h2>
+    <p class="section-sub" style="margin:0 auto 40px;text-align:center;">From automotive to aerospace, we connect every corner of the manufacturing world.</p>
+    <div class="industry-scroll">
+      <div class="industry-chip">⚙️ Automotive Parts</div>
+      <div class="industry-chip">🔩 Metal Fabrication</div>
+      <div class="industry-chip">🧪 Chemicals</div>
+      <div class="industry-chip">💊 Pharmaceuticals</div>
+      <div class="industry-chip">👗 Textiles & Apparel</div>
+      <div class="industry-chip">🏗️ Construction Materials</div>
+      <div class="industry-chip">🖥️ Electronics</div>
+      <div class="industry-chip">🍎 Food Processing</div>
+      <div class="industry-chip">🛢️ Plastics & Rubber</div>
+      <div class="industry-chip">⚡ Electrical Equipment</div>
+      <div class="industry-chip">🪵 Furniture & Wood</div>
+      <div class="industry-chip">🧴 Cosmetics & FMCG</div>
+      <div class="industry-chip">🚢 Packaging</div>
+      <div class="industry-chip">🔭 Aerospace Components</div>
+      <div class="industry-chip">🏥 Medical Devices</div>
+      <div class="industry-chip">🌱 Agriculture Equipment</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-box">
+      <h2>Ready to go global?</h2>
+      <p>Join 500,000+ manufacturers already growing with Briznect. Free forever for basic connections.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+        <button class="btn btn-primary btn-lg" onclick="showAuth('register')">Create Free Account</button>
+        <button class="btn btn-ghost btn-lg" onclick="showAuth('login')">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:40px 32px;text-align:center;font-size:13px;color:var(--text-dim);">
+    <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px;">
+      <a href="#" style="color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">About</a>
+      <a href="#" style="color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Privacy</a>
+      <a href="#" style="color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Terms</a>
+      <a href="#" style="color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Help</a>
+      <a href="#" style="color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Contact Sales</a>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--text-white);margin-bottom:8px;">Briz<span style="color:var(--primary)">nect</span></div>
+    <div>© 2025 Briznect Inc. All rights reserved. The Professional Manufacturing Network.</div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE: AUTH
+     ============================================================ -->
+<div class="page" id="page-auth">
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="logo-mark">B</div>
+        <div class="brand-name">Briz<span style="color:var(--primary)">nect</span></div>
+      </div>
+      <h2>Connect with the global manufacturing ecosystem</h2>
+      <p>Find partners, negotiate contracts, and discover new markets with 500,000+ verified manufacturers worldwide.</p>
+      <ul class="auth-features">
+        <li><span class="check-icon">✓</span> Verified manufacturer profiles</li>
+        <li><span class="check-icon">✓</span> AI-powered business matching</li>
+        <li><span class="check-icon">✓</span> Secure business messaging</li>
+        <li><span class="check-icon">✓</span> Industry news & insights</li>
+        <li><span class="check-icon">✓</span> RFQ & deal management</li>
+      </ul>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Join Free</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email or Username</label>
+          <input type="email" id="login-email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div style="text-align:right;margin-bottom:18px;">
+          <a href="#" style="font-size:12px;color:var(--primary);font-weight:600;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">Sign In →</button>
+        <div class="divider">or try demo</div>
+        <button type="button" class="btn btn-ghost" style="width:100%;padding:12px;" onclick="demoLogin()">
+          🚀 Try Demo Account
+        </button>
+        <div class="auth-switch">
+          Don't have an account? <a onclick="switchAuthTab('register')">Create one free</a>
+        </div>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="reg-first" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="reg-last" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" id="reg-email" placeholder="john@company.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Minimum 8 characters" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" id="reg-company" placeholder="Your Manufacturing Company" required />
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="reg-industry" required>
+            <option value="">Select your industry</option>
+            <option>Automotive Parts</option>
+            <option>Metal Fabrication</option>
+            <option>Chemicals & Petrochemicals</option>
+            <option>Pharmaceuticals</option>
+            <option>Textiles & Apparel</option>
+            <option>Electronics & Semiconductors</option>
+            <option>Food Processing</option>
+            <option>Construction Materials</option>
+            <option>Plastics & Rubber</option>
+            <option>Electrical Equipment</option>
+            <option>Medical Devices</option>
+            <option>Packaging</option>
+            <option>Aerospace & Defense</option>
+            <option>Agriculture Equipment</option>
+            <option>Other Manufacturing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select id="reg-country" required>
+            <option value="">Select country</option>
+            <option>India</option>
+            <option>United States</option>
+            <option>China</option>
+            <option>Germany</option>
+            <option>Japan</option>
+            <option>United Kingdom</option>
+            <option>South Korea</option>
+            <option>Brazil</option>
+            <option>Italy</option>
+            <option>France</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:4px;">Create Account →</button>
+        <p style="font-size:11px;color:var(--text-dim);text-align:center;margin-top:12px;">
+          By joining, you agree to our <a href="#" style="color:var(--primary);">Terms</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a>
+        </p>
+        <div class="auth-switch">
+          Already have an account? <a onclick="switchAuthTab('login')">Sign in</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: FEED
+     ============================================================ -->
+<div class="page" id="page-feed">
+  <div class="main-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left">
+      <div class="profile-mini-card">
+        <div class="profile-card-banner"></div>
+        <div class="profile-card-body">
+          <div class="profile-card-avatar" id="feed-profile-avatar">A</div>
+          <div class="profile-card-name" id="feed-profile-name">Arjun Mehta</div>
+          <div class="profile-card-title" id="feed-profile-title">CEO & Founder</div>
+          <div class="profile-card-company" id="feed-profile-company">Mehta Steel Works Pvt. Ltd.</div>
+          <div class="profile-stats">
+            <div class="profile-stat-row"><span>Profile views</span><span>248</span></div>
+            <div class="profile-stat-row"><span>Connections</span><span>512</span></div>
+            <div class="profile-stat-row"><span>Post impressions</span><span>1.4K</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="sidebar-nav-item active" onclick="navigate('feed')"><span class="icon">🏠</span> Home Feed</div>
+        <div class="sidebar-nav-item" onclick="navigate('network')"><span class="icon">🤝</span> My Network</div>
+        <div class="sidebar-nav-item" onclick="navigate('profile')"><span class="icon">👤</span> My Profile</div>
+        <div class="sidebar-nav-item" onclick="navigate('messages')"><span class="icon">💬</span> Messages</div>
+        <div class="sidebar-nav-item"><span class="icon">💼</span> Deal Board</div>
+        <div class="sidebar-nav-item" onclick="navigate('map')"><span class="icon">🗺️</span> Business Map</div>
+        <div class="sidebar-nav-item" onclick="navigate('subscription')"><span class="icon">💎</span> Plans & Pricing</div>
+        <div class="sidebar-nav-item"><span class="icon">📊</span> Analytics</div>
+      </div>
+    </aside>
+
+    <!-- Main Feed -->
+    <main>
+      <div class="post-composer">
+        <div class="composer-top">
+          <div class="composer-avatar" id="composer-avatar">A</div>
+          <textarea class="composer-input" id="post-input" placeholder="Share a business update, industry insight, or opportunity…" rows="1" oninput="autoResize(this)"></textarea>
+        </div>
+        <div class="composer-actions">
+          <button class="composer-action" onclick="submitPost()">📸 Photo</button>
+          <button class="composer-action" onclick="submitPost()">🎥 Video</button>
+          <button class="composer-action" onclick="submitPost()">📄 Document</button>
+          <button class="composer-action" onclick="openPostModal()">✍️ Article</button>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="submitPost()">Post</button>
+        </div>
+      </div>
+
+      <div class="feed-filter">
+        <span style="font-size:12px;font-weight:600;color:var(--text-muted);">Sort:</span>
+        <button class="filter-btn active" onclick="filterFeed(this,'top')">⭐ Top</button>
+        <button class="filter-btn" onclick="filterFeed(this,'recent')">🕐 Recent</button>
+        <button class="filter-btn" onclick="filterFeed(this,'industry')">🏭 My Industry</button>
+        <button class="filter-btn" onclick="filterFeed(this,'deals')">💼 Deals</button>
+      </div>
+
+      <div id="posts-container"></div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-right">
+      <div class="sidebar-widget">
+        <div class="widget-header">
+          <h3>People You May Know</h3>
+          <a onclick="navigate('network')">See all</a>
+        </div>
+        <div id="suggestions-list"></div>
+      </div>
+
+      <div class="sidebar-widget">
+        <div class="widget-header"><h3>🔥 Trending</h3></div>
+        <div style="padding:6px 0;">
+          <div style="padding:10px 16px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;">#1 · Manufacturing</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);margin-top:2px;">#IndustrialAutomation</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:1px;">24,500 posts</div>
+          </div>
+          <div style="padding:10px 16px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;">#2 · Business</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);margin-top:2px;">#SupplyChain2025</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:1px;">18,200 posts</div>
+          </div>
+          <div style="padding:10px 16px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;">#3 · Technology</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);margin-top:2px;">#SmartFactory</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:1px;">11,800 posts</div>
+          </div>
+          <div style="padding:10px 16px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;">#4 · Trade</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);margin-top:2px;">#MakeInIndia</div>
+            <div style="font-size:11px;color:var(--text-dim);margin-top:1px;">9,400 posts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <div class="widget-header">
+          <h3>⚡ Live Opportunities</h3>
+          <a>Post RFQ</a>
+        </div>
+        <div style="padding:6px 0;">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">Steel Sheet Bulk Order</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Qty: 50 MT · Mumbai</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:4px;">Budget: ₹22 Lakh</div>
+          </div>
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">PCB Assembly Contract</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Monthly 10K Units · Pune</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:4px;">Budget: $15,000/mo</div>
+          </div>
+          <div style="padding:12px 16px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--bg-glass)'" onmouseout="this.style.background=''">
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">Pharma API Supplier</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">ISO certified Required</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:4px;">Contact for price</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: NETWORK
+     ============================================================ -->
+<div class="page" id="page-network">
+  <div class="network-layout">
+    <div class="network-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2>🤝 My Manufacturing Network</h2>
+          <p>Discover manufacturers & businesses to connect with. You have <strong style="color:var(--primary);">5 pending invitations</strong>.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openInviteModal()">+ Invite Connections</button>
+      </div>
+
+      <div style="margin-top:18px;padding:18px;background:var(--primary-light);border:1px solid var(--border-glow);border-radius:var(--radius-sm);">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--text-white);">📨 Pending Invitations (5)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;" id="pending-invitations"></div>
+      </div>
+    </div>
+
+    <div class="network-filters">
+      <button class="filter-btn active" onclick="filterNetwork(this,'all')">All People</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'manufacturer')">🏭 Manufacturers</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'supplier')">📦 Suppliers</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'buyer')">🛒 Buyers</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'distributor')">🚚 Distributors</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'india')">🇮🇳 India</button>
+      <button class="filter-btn" onclick="filterNetwork(this,'global')">🌍 Global</button>
+    </div>
+
+    <div class="people-grid" id="people-grid"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: PROFILE
+     ============================================================ -->
+<div class="page" id="page-profile">
+  <div class="profile-layout">
+    <div class="profile-cover">
+      <div class="cover-image">
+        <button class="cover-edit-btn">✏️ Edit Cover</button>
+      </div>
+      <div class="profile-info-row">
+        <div class="profile-avatar-lg" id="profile-avatar-lg">A</div>
+        <div class="profile-name-section">
+          <div class="profile-name" id="profile-name-display">Arjun Mehta</div>
+          <div class="profile-headline" id="profile-headline-display">CEO & Founder | Mehta Steel Works Pvt. Ltd.</div>
+          <div class="profile-location">📍 <span id="profile-location-display">Mumbai, Maharashtra, India</span></div>
+          <div class="profile-connections" onclick="navigate('network')">512 connections in manufacturing</div>
+          <div class="profile-action-row">
+            <button class="btn btn-primary" onclick="openEditProfileModal()">✏️ Edit Profile</button>
+            <button class="btn btn-outline">+ Add Section</button>
+            <button class="btn btn-ghost">📤 Share</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:24px;padding:14px 28px;border-top:1px solid var(--border);flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">🏭</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-white);">Steel Manufacturing</div>
+            <div style="font-size:11px;color:var(--text-dim);">Industry</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">📅</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-white);">15 Years Experience</div>
+            <div style="font-size:11px;color:var(--text-dim);">Industry tenure</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">✅</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--accent);">Verified Business</div>
+            <div style="font-size:11px;color:var(--text-dim);">GST verified</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">🌍</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text-white);">Export Ready</div>
+            <div style="font-size:11px;color:var(--text-dim);">30+ export markets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section-card">
+      <div class="section-title-row">About <button onclick="openEditAboutModal()">✏️</button></div>
+      <p class="about-text">
+        Leading steel manufacturer with 15+ years of experience in structural steel, TMT bars, and custom metal fabrication. Our state-of-the-art facility in MIDC Taloja has a production capacity of 50,000 MT/year with 3 production lines.
+        <br/><br/>
+        We specialize in supply to infrastructure, construction, automotive, and heavy industry sectors across India and 30+ export destinations including UAE, Bangladesh, and East Africa.
+        <br/><br/>
+        Looking to partner with: distributors in new geographies, co-manufacturing partners, raw material suppliers, and industrial buyers for long-term contracts.
+      </p>
+    </div>
+
+    <div class="profile-section-card">
+      <div class="section-title-row">Experience <button>+</button></div>
+      <div class="experience-item">
+        <div class="exp-logo">🏭</div>
+        <div class="exp-info">
+          <div class="exp-title">CEO & Founder</div>
+          <div class="exp-company">Mehta Steel Works Pvt. Ltd.</div>
+          <div class="exp-dates">Jan 2010 – Present · 15 years</div>
+          <div class="exp-desc">Founded and scaled steel manufacturing business from 500 MT to 50,000 MT annual capacity. Managed 350+ employees, set up 3 production lines, and expanded into exports to 30+ countries.</div>
+        </div>
+      </div>
+      <div class="experience-item">
+        <div class="exp-logo">⚙️</div>
+        <div class="exp-info">
+          <div class="exp-title">Operations Manager</div>
+          <div class="exp-company">Tata Steel Limited</div>
+          <div class="exp-dates">Jun 2005 – Dec 2009 · 4.5 years</div>
+          <div class="exp-desc">Managed production operations for TMT bar division. Led process improvements resulting in 18% efficiency gains.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section-card">
+      <div class="section-title-row">Skills & Capabilities <button>+</button></div>
+      <div class="skills-grid">
+        <div class="skill-pill">Steel Manufacturing</div>
+        <div class="skill-pill">TMT Bars</div>
+        <div class="skill-pill">Metal Fabrication</div>
+        <div class="skill-pill">Export Management</div>
+        <div class="skill-pill">B2B Sales</div>
+        <div class="skill-pill">Supply Chain</div>
+        <div class="skill-pill">ISO 9001</div>
+        <div class="skill-pill">BIS Certified</div>
+        <div class="skill-pill">Contract Manufacturing</div>
+        <div class="skill-pill">Industrial Automation</div>
+        <div class="skill-pill">ERP Systems</div>
+      </div>
+    </div>
+
+    <div class="profile-section-card">
+      <div class="section-title-row">Certifications <button>+</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;display:flex;gap:12px;align-items:center;flex:1;min-width:200px;background:var(--bg-dark);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-glow)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:28px;">🏅</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">ISO 9001:2015</div>
+            <div style="font-size:11px;color:var(--text-muted);">Quality Management System</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:600;margin-top:3px;">✓ Verified · Expires 2026</div>
+          </div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;display:flex;gap:12px;align-items:center;flex:1;min-width:200px;background:var(--bg-dark);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-glow)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:28px;">🇮🇳</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">BIS Certification</div>
+            <div style="font-size:11px;color:var(--text-muted);">Bureau of Indian Standards</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:600;margin-top:3px;">✓ Verified · Active</div>
+          </div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;display:flex;gap:12px;align-items:center;flex:1;min-width:200px;background:var(--bg-dark);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border-glow)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:28px;">🌿</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-white);">ISO 14001:2015</div>
+            <div style="font-size:11px;color:var(--text-muted);">Environmental Management</div>
+            <div style="font-size:11px;color:var(--accent);font-weight:600;margin-top:3px;">✓ Verified · Active</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: MESSAGES
+     ============================================================ -->
+<div class="page" id="page-messages">
+  <div class="messaging-layout">
+    <div class="chat-list">
+      <div class="chat-list-header">
+        <h3>💬 Messages</h3>
+        <button class="btn btn-sm btn-outline" onclick="openNewMessageModal()">+ New</button>
+      </div>
+      <div class="chat-search">
+        <input type="text" placeholder="Search conversations…" oninput="searchChats(this.value)" />
+      </div>
+      <div class="chat-list-items" id="chat-list-items"></div>
+    </div>
+
+    <div class="chat-window">
+      <div class="chat-window-header" id="chat-window-header">
+        <div class="chat-window-avatar" id="chat-window-avatar">S</div>
+        <div>
+          <div class="chat-window-name" id="chat-window-name">Select a conversation</div>
+          <div class="chat-window-status" id="chat-window-status" style="color:var(--text-dim);">Choose someone to message</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm">📞</button>
+          <button class="btn btn-ghost btn-sm">📹</button>
+          <button class="btn btn-ghost btn-sm">ℹ️</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div style="text-align:center;margin-top:60px;color:var(--text-dim);">
+          <div style="font-size:52px;margin-bottom:16px;opacity:0.5;">💬</div>
+          <div style="font-size:15px;font-weight:600;color:var(--text-muted);">Select a conversation</div>
+          <div style="font-size:13px;margin-top:6px;">Connect with manufacturers, suppliers & buyers</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <button style="background:none;border:none;font-size:20px;cursor:pointer;padding:8px;color:var(--text-muted);">😊</button>
+        <textarea id="message-input" placeholder="Write a message…" rows="1" oninput="autoResize(this)" onkeydown="handleMsgKeydown(event)"></textarea>
+        <button class="btn btn-ghost btn-sm">📎</button>
+        <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: SUBSCRIPTION
+     ============================================================ -->
+<div class="page" id="page-subscription">
+  <div class="subscription-layout">
+    <div class="subscription-header">
+      <h2>Choose Your Plan</h2>
+      <p>Unlock premium features to accelerate your business growth. Cancel anytime.</p>
+    </div>
+    <div class="subscription-toggle">
+      <span>Monthly</span>
+      <button class="btn btn-primary btn-sm" style="padding:4px 12px;">Save 20%</button>
+      <span style="color:var(--accent);font-weight:600;">Annual</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-badge">Free</div>
+        <h3>Starter</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <div class="price-period">Forever free</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Basic profile</li>
+          <li><span class="check">✓</span> Connect with 50 businesses</li>
+          <li><span class="check">✓</span> Post 5 updates/month</li>
+          <li><span class="check">✓</span> Basic search</li>
+          <li><span class="check">✓</span> Limited RFQ access</li>
+          <li class="disabled"><span class="cross">×</span> AI assistant</li>
+          <li class="disabled"><span class="cross">×</span> Advanced analytics</li>
+          <li class="disabled"><span class="cross">×</span> Verified badge</li>
+          <li class="disabled"><span class="cross">×</span> Priority support</li>
+        </ul>
+        <button class="btn btn-ghost">Current Plan</button>
+        <div class="trial">You're on this plan</div>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Popular</div>
+        <h3>Professional</h3>
+        <div class="price">$49<span>/mo</span></div>
+        <div class="price-period">Billed annually ($588)</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Enhanced profile</li>
+          <li><span class="check">✓</span> Unlimited connections</li>
+          <li><span class="check">✓</span> Unlimited posts</li>
+          <li><span class="check">✓</span> Advanced search & filters</li>
+          <li><span class="check">✓</span> Full RFQ access</li>
+          <li><span class="check">✓</span> AI assistant (50 queries/mo)</li>
+          <li><span class="check">✓</span> Basic analytics</li>
+          <li><span class="check">✓</span> Verified badge</li>
+          <li class="disabled"><span class="cross">×</span> Priority support</li>
+        </ul>
+        <button class="btn btn-primary">Upgrade to Pro</button>
+        <div class="trial">14-day free trial</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-badge">Enterprise</div>
+        <h3>Business</h3>
+        <div class="price">$149<span>/mo</span></div>
+        <div class="price-period">Billed annually ($1788)</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Premium profile</li>
+          <li><span class="check">✓</span> Unlimited connections</li>
+          <li><span class="check">✓</span> Unlimited posts</li>
+          <li><span class="check">✓</span> Advanced search & filters</li>
+          <li><span class="check">✓</span> Full RFQ access</li>
+          <li><span class="check">✓</span> AI assistant (unlimited)</li>
+          <li><span class="check">✓</span> Full analytics suite</li>
+          <li><span class="check">✓</span> Verified badge</li>
+          <li><span class="check">✓</span> Priority support</li>
+        </ul>
+        <button class="btn btn-outline">Contact Sales</button>
+        <div class="trial">Custom solutions available</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: MAP
+     ============================================================ -->
+<div class="page" id="page-map">
+  <div class="map-layout">
+    <aside class="map-sidebar">
+      <div class="map-sidebar-header">
+        <h3>🗺️ Business Map</h3>
+        <div class="map-search">
+          <input type="text" placeholder="Search location or company..." />
+          <button>🔍</button>
+        </div>
+      </div>
+      <div class="map-filters">
+        <button class="filter-chip active">All</button>
+        <button class="filter-chip">🏭</button>
+        <button class="filter-chip">📦</button>
+        <button class="filter-chip">🛒</button>
+        <button class="filter-chip">🇮🇳</button>
+        <button class="filter-chip">🌍</button>
+      </div>
+      <div class="map-results">
+        <div class="map-result-item active" onclick="selectMapResult(this, 1)">
+          <div class="map-result-avatar">RK</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Rajesh Kumar</div>
+            <div class="map-result-meta">MD · Kumar Auto Parts</div>
+            <div class="map-result-location">📍 Pune, India</div>
+          </div>
+        </div>
+        <div class="map-result-item" onclick="selectMapResult(this, 2)">
+          <div class="map-result-avatar">PS</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Priya Sharma</div>
+            <div class="map-result-meta">Director · Sharma Pharma</div>
+            <div class="map-result-location">📍 Ahmedabad, India</div>
+          </div>
+        </div>
+        <div class="map-result-item" onclick="selectMapResult(this, 3)">
+          <div class="map-result-avatar">WZ</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Wei Zhang</div>
+            <div class="map-result-meta">CEO · ElecTech Co</div>
+            <div class="map-result-location">📍 Shenzhen, China</div>
+          </div>
+        </div>
+        <div class="map-result-item" onclick="selectMapResult(this, 4)">
+          <div class="map-result-avatar">HM</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Hans Mueller</div>
+            <div class="map-result-meta">VP Ops · Mueller Precision</div>
+            <div class="map-result-location">📍 Stuttgart, Germany</div>
+          </div>
+        </div>
+        <div class="map-result-item" onclick="selectMapResult(this, 5)">
+          <div class="map-result-avatar">AP</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Anita Patel</div>
+            <div class="map-result-meta">Founder · Patel Textiles</div>
+            <div class="map-result-location">📍 Surat, India</div>
+          </div>
+        </div>
+        <div class="map-result-item" onclick="selectMapResult(this, 6)">
+          <div class="map-result-avatar">RC</div>
+          <div class="map-result-info">
+            <div class="map-result-name">Robert Chen</div>
+            <div class="map-result-meta">CEO · Pacific Packaging</div>
+            <div class="map-result-location">📍 Shanghai, China</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="map-view">
+      <div class="map-grid"></div>
+      <div class="map-markers">
+        <div class="map-marker tooltip active" style="left:22%;top:35%;" data-name="Rajesh Kumar - Pune">RK</div>
+        <div class="map-marker tooltip" style="left:20%;top:32%;" data-name="Priya Sharma - Ahmedabad">PS</div>
+        <div class="map-marker tooltip" style="left:75%;top:30%;" data-name="Wei Zhang - Shenzhen">WZ</div>
+        <div class="map-marker tooltip" style="left:48%;top:22%;" data-name="Hans Mueller - Stuttgart">HM</div>
+        <div class="map-marker tooltip" style="left:21%;top:33%;" data-name="Anita Patel - Surat">AP</div>
+        <div class="map-marker tooltip" style="left:74%;top:32%;" data-name="Robert Chen - Shanghai">RC</div>
+      </div>
+      <div class="map-controls">
+        <div class="map-control-btn" onclick="showToast('Zooming in...','info')">+</div>
+        <div class="map-control-btn" onclick="showToast('Zooming out...','info')">−</div>
+        <div class="map-control-btn" onclick="showToast('Map reset','info')">⟲</div>
+      </div>
+      <div class="map-legend">
+        <h5>Business Types</h5>
+        <div class="map-legend-items">
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:linear-gradient(135deg,#6366F1,#8B5CF6);"></div> Manufacturer</div>
+          <div class="map-legend-item"><div class="map-legend-dot" style="background:linear-gradient(135deg,#10B981,#059669);"></div> Supplier</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: NOTIFICATIONS
+     ============================================================ -->
+<div class="page" id="page-notifications">
+  <div class="notif-list">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;">🔔 Notifications</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="filter-btn active" onclick="filterNotifs(this,'all')">All</button>
+        <button class="filter-btn" onclick="filterNotifs(this,'connections')">Connections</button>
+        <button class="filter-btn" onclick="filterNotifs(this,'messages')">Messages</button>
+        <button class="filter-btn" onclick="filterNotifs(this,'jobs')">Deals</button>
+      </div>
+    </div>
+    <div id="notifications-container"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Post Modal -->
+<div class="modal-overlay hidden" id="post-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Create a Post</h3>
+      <button class="modal-close" onclick="closeModal('post-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:18px;">
+        <div class="post-avatar" style="width:48px;height:48px;" id="modal-composer-avatar">A</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-white);" id="modal-composer-name">Arjun Mehta</div>
+          <select style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;margin-top:4px;background:var(--bg-dark);color:var(--text-muted);">
+            <option>🌍 Public</option>
+            <option>🤝 Connections only</option>
+            <option>🏭 Industry members</option>
+          </select>
+        </div>
+      </div>
+      <textarea id="modal-post-content" style="width:100%;min-height:160px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:15px;resize:vertical;outline:none;font-family:inherit;background:var(--bg-dark);color:var(--text-white);transition:border-color 0.25s;" placeholder="Share your business update, insight, or opportunity…&#10;&#10;#Manufacturing #B2B #YourIndustry" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm">📸 Photo</button>
+        <button class="btn btn-ghost btn-sm">🎥 Video</button>
+        <button class="btn btn-ghost btn-sm">📊 Poll</button>
+        <button class="btn btn-ghost btn-sm">📅 Event</button>
+        <button class="btn btn-ghost btn-sm">💼 RFQ</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('post-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="publishPost()">Publish Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay hidden" id="edit-profile-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Edit Profile</h3>
+      <button class="modal-close" onclick="closeModal('edit-profile-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Full Name</label><input type="text" id="edit-name" value="Arjun Mehta" /></div>
+      <div class="form-group"><label>Headline / Title</label><input type="text" id="edit-headline" value="CEO & Founder | Mehta Steel Works Pvt. Ltd." /></div>
+      <div class="form-group"><label>Location</label><input type="text" id="edit-location" value="Mumbai, Maharashtra, India" /></div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select id="edit-industry">
+          <option selected>Metal Fabrication</option>
+          <option>Automotive Parts</option>
+          <option>Chemicals & Petrochemicals</option>
+          <option>Electronics & Semiconductors</option>
+          <option>Food Processing</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Website</label><input type="url" id="edit-website" placeholder="https://yourcompany.com" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('edit-profile-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Message Modal -->
+<div class="modal-overlay hidden" id="new-message-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>New Message</h3>
+      <button class="modal-close" onclick="closeModal('new-message-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>To</label><input type="text" placeholder="Search people or companies…" /></div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;resize:vertical;outline:none;font-family:inherit;background:var(--bg-dark);color:var(--text-white);" placeholder="Hi, I'd like to connect about a potential business opportunity…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('new-message-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('new-message-modal');showToast('Message sent! ✉️','success')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- Invite Modal -->
+<div class="modal-overlay hidden" id="invite-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Invite Connections</h3>
+      <button class="modal-close" onclick="closeModal('invite-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Email Addresses (comma separated)</label>
+        <textarea rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;resize:none;outline:none;font-family:inherit;background:var(--bg-dark);color:var(--text-white);" placeholder="partner@company.com, buyer@factory.in…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Personal Message (optional)</label>
+        <textarea rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;resize:none;outline:none;font-family:inherit;background:var(--bg-dark);color:var(--text-white);" placeholder="Hi, I'd like to connect on Briznect…"></textarea>
+      </div>
+      <div style="background:var(--primary-light);border:1px solid var(--border-glow);border-radius:var(--radius-sm);padding:14px;font-size:13px;color:var(--text-muted);">
+        💡 <strong style="color:var(--text-white);">Tip:</strong> Share your profile link:<br/>
+        <span style="color:var(--primary);font-weight:600;">briznect.app/in/arjun-mehta</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('invite-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('invite-modal');showToast('Invitations sent! 📧','success')">Send Invitations</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- AI Assistant Widget -->
+<div class="ai-widget">
+  <button class="ai-trigger" onclick="toggleAI()">
+    <span class="pulse"></span>
+    🤖
+  </button>
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-header-info">
+        <h4>Briznect AI Assistant</h4>
+        <p>● Online</p>
+      </div>
+      <button class="ai-close" onclick="toggleAI()">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-msg ai">
+        <div class="ai-msg-bubble">👋 Hello! I'm your AI business assistant. I can help you with:</div>
+      </div>
+      <div class="ai-msg ai">
+        <div class="ai-msg-bubble">• Finding manufacturers by industry<br/>• Analyzing business profiles<br/>• Generating deal proposals<br/>• Market research insights</div>
+      </div>
+      <div class="ai-msg ai">
+        <div class="ai-msg-bubble">What would you like help with today?</div>
+      </div>
+    </div>
+    <div class="ai-input-area">
+      <input type="text" id="ai-input" placeholder="Ask me anything..." onkeydown="handleAIKeydown(event)" />
+      <button class="ai-send" onclick="sendAIMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

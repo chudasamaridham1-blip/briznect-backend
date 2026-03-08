@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="app-mode" content="production">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Briznect - The global B2B manufacturing network connecting 125,000+ verified manufacturers, suppliers, and buyers. Post RFQs, find partners, and grow your business." />
   <meta name="keywords" content="B2B, manufacturing, network, suppliers, buyers, RFQ, trade, business directory" />
@@ -95,7 +96,7 @@
 <div class="page active" id="page-landing">
   <!-- Landing Navbar -->
   <div class="landing-nav">
-    <div class="nav-logo">
+    <div class="nav-logo" onclick="handleLogout()" title="Back to Home" style="cursor:pointer;">
       <div class="logo-mark">B</div><span class="logo-text">Briz<span style="color:var(--primary)">nect</span></span>
     </div>
     <div style="flex:1;"></div>
@@ -262,6 +263,7 @@
     </div>
 
     <div class="auth-right">
+      <button onclick="showPage('landing')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:13px;margin-bottom:16px;display:flex;align-items:center;gap:6px;padding:0;">&#8592; Back to Home</button>
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
         <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Join Free</button>
@@ -1051,6 +1053,7 @@
   </div>
 </div>
 
+<script src="/socket.io/socket.io.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

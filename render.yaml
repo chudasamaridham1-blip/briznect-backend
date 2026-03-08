@@ -10,18 +10,20 @@ services:
       - key: PORT
         value: 10000
       - key: CLIENT_URL
-        value: https://your-app-name.onrender.com
+        value: https://your-app-name.onrender.com  # TODO: update to your actual Render URL
       - key: DB_HOST
-        value: your-postgres-host
+        value: your-postgres-host                  # TODO: set your actual DB host
       - key: DB_PORT
         value: 5432
       - key: DB_NAME
         value: briznect
       - key: DB_USER
-        value: your-db-user
+        value: your-db-user                        # TODO: set your actual DB user
       - key: DB_PASSWORD
-        value: your-db-password
-        sync: false
+        sync: false                                # Set this secret in Render dashboard only
       - key: JWT_SECRET
-        value: your-secret-key
-        sync: false
+        sync: false                                # Set this secret in Render dashboard only
+      - key: STRIPE_SECRET_KEY
+        sync: false                                # Set this secret in Render dashboard only
+      - key: ANTHROPIC_API_KEY
+        sync: false                                # Set this secret in Render dashboard only

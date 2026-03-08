@@ -1,358 +1,124 @@
-/**
- * Messages Routes
- * Real-time messaging with Socket.io integration
- */
-
 const express = require('express');
-const multer = require('multer');
-const path = require('path');
-const { v4: uuidv4 } = require('uuid');
-const { body, validationResult } = require('express-validator');
-const { query, getOne, getAll, transaction } = require('../config/database');
-const { authenticateToken } = require('./auth');
-const { sendNewMessageEmail } = require('../services/email');
-
 const router = express.Router();
+const db = require('../config/database');
+const { authenticate } = require('../middleware/auth');
 
-// Configure multer for file uploads
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, 'uploads/messages');
-  },
-  filename: (req, file, cb) => {
-    const uniqueName = `${Date.now()}-${uuidv4()}${path.extname(file.originalname)}`;
-    cb(null, uniqueName);
-  }
-});
-
-const upload = multer({
-  storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
-  fileFilter: (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png|gif|pdf|doc|docx|xls|xlsx|zip/;
-    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = allowedTypes.test(file.mimetype);
-    if (extname && mimetype) {
-      return cb(null, true);
-    }
-    cb(new Error('Invalid file type'));
-  }
-});
-
-// Validation middleware
-const validate = (req, res, next) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
-  }
-  next();
-};
-
-// ============================================================
-// GET ALL CONVERSATIONS
-// ============================================================
-router.get('/conversations', authenticateToken, async (req, res) => {
+// GET /api/messages/conversations
+router.get('/conversations', authenticate, async (req, res) => {
   try {
-    const conversations = await getAll(
-      `SELECT 
-        c.id,
-        CASE WHEN c.participant1_id = $1 THEN c.participant2_id ELSE c.participant1_id END as other_user_id,
-        u.first_name, u.last_name, u.title, u.avatar_url,
-        c2.name as company_name,
-        (SELECT content FROM messages WHERE conversation_id = c.id ORDER BY created_at DESC LIMIT 1) as last_message,
-        (SELECT created_at FROM messages WHERE conversation_id = c.id ORDER BY created_at DESC LIMIT 1) as last_message_at,
-        (SELECT COUNT(*) FROM messages WHERE conversation_id = c.id AND receiver_id = $1 AND read_at IS NULL) as unread_count
-       FROM conversations c
-       JOIN users u ON u.id = CASE WHEN c.participant1_id = $1 THEN c.participant2_id ELSE c.participant1_id END
-       LEFT JOIN companies c2 ON u.company_id = c2.id
-       WHERE c.participant1_id = $1 OR c.participant2_id = $1
-       ORDER BY last_message_at DESC`,
+    const result = await db.query(
+      `SELECT DISTINCT ON (chat_id)
+        m.chat_id,
+        m.content as last_message,
+        m.created_at as last_time,
+        CASE WHEN m.sender_id = $1 THEN m.receiver_id ELSE m.sender_id END as other_user_id,
+        u.first_name, u.last_name, u.company, u.avatar, u.is_online,
+        (SELECT COUNT(*) FROM messages m2 WHERE m2.chat_id = m.chat_id AND m2.receiver_id = $1 AND m2.read_at IS NULL) as unread
+       FROM messages m
+       JOIN users u ON u.id = CASE WHEN m.sender_id = $1 THEN m.receiver_id ELSE m.sender_id END
+       WHERE m.sender_id = $1 OR m.receiver_id = $1
+       ORDER BY chat_id, m.created_at DESC`,
       [req.userId]
     );
-
+    const conversations = result.rows.map(c => ({
+      id: c.other_user_id,
+      chatId: c.chat_id,
+      name: `${c.first_name} ${c.last_name}`,
+      initials: `${c.first_name[0]}${c.last_name[0]}`.toUpperCase(),
+      company: c.company,
+      online: c.is_online,
+      lastMessage: c.last_message,
+      time: new Date(c.last_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      unread: parseInt(c.unread) || 0
+    }));
     res.json({ conversations });
-  } catch (error) {
-    console.error('Get conversations error:', error);
+  } catch (err) {
+    console.error(err);
     res.status(500).json({ error: 'Failed to get conversations' });
   }
 });
 
-// ============================================================
-// GET MESSAGES IN CONVERSATION
-// ============================================================
-router.get('/conversations/:id', authenticateToken, async (req, res) => {
+// GET /api/messages/conversations/:id  (by userId - creates/gets chat)
+router.get('/conversations/:id', authenticate, async (req, res) => {
+  const otherId = req.params.id;
+  const chatId = [req.userId, otherId].sort().join('_');
   try {
-    const conversationId = req.params.id;
-
-    // Verify user is part of conversation
-    const conversation = await getOne(
-      `SELECT * FROM conversations WHERE id = $1 AND (participant1_id = $2 OR participant2_id = $2)`,
-      [conversationId, req.userId]
-    );
-
-    if (!conversation) {
-      return res.status(403).json({ error: 'Access denied' });
-    }
-
-    // Get messages
-    const messages = await getAll(
-      `SELECT m.*, u.first_name, u.last_name, u.avatar_url
+    const result = await db.query(
+      `SELECT m.id, m.sender_id, m.content, m.created_at, m.read_at,
+        CASE WHEN m.sender_id = $1 THEN 'me' ELSE 'other' END as sender
        FROM messages m
-       JOIN users u ON m.sender_id = u.id
-       WHERE m.conversation_id = $1
+       WHERE m.chat_id = $2
        ORDER BY m.created_at ASC`,
-      [conversationId]
+      [req.userId, chatId]
     );
+    // Mark as read
+    await db.query('UPDATE messages SET read_at = NOW() WHERE chat_id = $1 AND receiver_id = $2 AND read_at IS NULL', [chatId, req.userId]);
 
-    // Mark messages as read
-    await query(
-      `UPDATE messages SET read_at = NOW() 
-       WHERE conversation_id = $1 AND receiver_id = $2 AND read_at IS NULL`,
-      [conversationId, req.userId]
-    );
-
-    // Get other user info
-    const otherUserId = conversation.participant1_id === req.userId ? conversation.participant2_id : conversation.participant1_id;
-    const otherUser = await getOne(
-      `SELECT u.id, u.first_name, u.last_name, u.title, u.avatar_url, u.industry, c.name as company_name
-       FROM users u
-       LEFT JOIN companies c ON u.company_id = c.id
-       WHERE u.id = $1`,
-      [otherUserId]
-    );
+    const other = await db.query('SELECT id, first_name, last_name, company, avatar, is_online FROM users WHERE id = $1', [otherId]);
 
     res.json({
       conversation: {
-        id: conversation.id,
-        otherUser,
-        messages
+        chatId,
+        user: other.rows[0],
+        messages: result.rows.map(m => ({
+          id: m.id,
+          sender: m.sender,
+          text: m.content,
+          content: m.content,
+          time: new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          createdAt: m.created_at
+        }))
       }
     });
-  } catch (error) {
-    console.error('Get messages error:', error);
+  } catch (err) {
+    console.error(err);
     res.status(500).json({ error: 'Failed to get messages' });
   }
 });
 
-// ============================================================
-// START NEW CONVERSATION / SEND MESSAGE
-// ============================================================
-router.post('/send', authenticateToken, [
-  body('receiverId').isUUID(),
-  body('content').notEmpty().trim(),
-], validate, async (req, res) => {
-  try {
-    const { receiverId, content } = req.body;
-    const senderId = req.userId;
+// POST /api/messages/send
+router.post('/send', authenticate, async (req, res) => {
+  const { receiverId, content } = req.body;
+  if (!receiverId || !content?.trim()) return res.status(400).json({ error: 'receiverId and content required' });
 
-    // Get or create conversation
-    let conversation = await getOne(
-      `SELECT * FROM conversations 
-       WHERE (participant1_id = $1 AND participant2_id = $2) 
-          OR (participant1_id = $2 AND participant2_id = $1)`,
-      [senderId, receiverId]
+  const chatId = [req.userId, receiverId].sort().join('_');
+  try {
+    const result = await db.query(
+      `INSERT INTO messages (sender_id, receiver_id, chat_id, content) VALUES ($1,$2,$3,$4) RETURNING *`,
+      [req.userId, receiverId, chatId, content.trim()]
+    );
+    const message = result.rows[0];
+
+    // Create notification
+    await db.query(
+      `INSERT INTO notifications (user_id, type, title, message) VALUES ($1, 'message', 'New message', $2)`,
+      [receiverId, 'You have a new message']
     );
 
-    let conversationId;
-    if (!conversation) {
-      const result = await query(
-        `INSERT INTO conversations (participant1_id, participant2_id, created_at)
-         VALUES ($1, $2, NOW())
-         RETURNING id`,
-        [senderId, receiverId]
-      );
-      conversationId = result.rows[0].id;
-    } else {
-      conversationId = conversation.id;
+    // Emit via socket if available
+    const io = req.app.get('io');
+    if (io) {
+      io.to(`user_${receiverId}`).emit('message_notification', { message, sender: req.userId });
+      io.to(`chat_${chatId}`).emit('new_message', message);
     }
 
-    // Insert message
-    const messageResult = await query(
-      `INSERT INTO messages (sender_id, receiver_id, conversation_id, content, created_at)
-       VALUES ($1, $2, $3, $4, NOW())
-       RETURNING *`,
-      [senderId, receiverId, conversationId, content]
-    );
-
-    // Update conversation last_message_at
-    await query(
-      'UPDATE conversations SET last_message_at = NOW() WHERE id = $1',
-      [conversationId]
-    );
-
-    const message = messageResult.rows[0];
-
-    // Get sender info
-    const sender = await getOne(
-      'SELECT first_name, last_name, avatar_url FROM users WHERE id = $1',
-      [senderId]
-    );
-
-    // Emit real-time message via Socket.io
-    const io = req.app.get('io');
-    io.to(`user_${receiverId}`).emit('new_message', {
-      ...message,
-      sender_first_name: sender.first_name,
-      sender_last_name: sender.last_name,
-      sender_avatar_url: sender.avatar_url
-    });
-
-    // Send email notification (async)
-    const receiver = await getOne('SELECT email, first_name FROM users WHERE id = $1', [receiverId]);
-    sendNewMessageEmail(receiver.email, receiver.first_name, `${sender.first_name} ${sender.last_name}`).catch(console.error);
-
-    res.json({
-      message: {
-        ...message,
-        sender_first_name: sender.first_name,
-        sender_last_name: sender.last_name,
-        sender_avatar_url: sender.avatar_url
-      },
-      conversationId
-    });
-  } catch (error) {
-    console.error('Send message error:', error);
+    res.status(201).json({ message });
+  } catch (err) {
+    console.error(err);
     res.status(500).json({ error: 'Failed to send message' });
   }
 });
 
-// ============================================================
-// SEND MESSAGE WITH FILE ATTACHMENT
-// ============================================================
-router.post('/send-with-file', authenticateToken, upload.single('file'), [
-  body('receiverId').isUUID(),
-  body('content').optional().trim(),
-], validate, async (req, res) => {
+// GET /api/messages/unread-count
+router.get('/unread-count', authenticate, async (req, res) => {
   try {
-    const { receiverId, content } = req.body;
-    const senderId = req.userId;
-
-    if (!req.file) {
-      return res.status(400).json({ error: 'File is required' });
-    }
-
-    // Get or create conversation
-    let conversation = await getOne(
-      `SELECT * FROM conversations 
-       WHERE (participant1_id = $1 AND participant2_id = $2) 
-          OR (participant1_id = $2 AND participant2_id = $1)`,
-      [senderId, receiverId]
-    );
-
-    let conversationId;
-    if (!conversation) {
-      const result = await query(
-        `INSERT INTO conversations (participant1_id, participant2_id, created_at)
-         VALUES ($1, $2, NOW())
-         RETURNING id`,
-        [senderId, receiverId]
-      );
-      conversationId = result.rows[0].id;
-    } else {
-      conversationId = conversation.id;
-    }
-
-    // File attachment metadata
-    const attachments = [{
-      filename: req.file.originalname,
-      url: `/uploads/messages/${req.file.filename}`,
-      mimetype: req.file.mimetype,
-      size: req.file.size
-    }];
-
-    // Insert message
-    const messageResult = await query(
-      `INSERT INTO messages (sender_id, receiver_id, conversation_id, content, attachments, created_at)
-       VALUES ($1, $2, $3, $4, $5, NOW())
-       RETURNING *`,
-      [senderId, receiverId, conversationId, content || 'Sent an attachment', JSON.stringify(attachments)]
-    );
-
-    // Update conversation last_message_at
-    await query(
-      'UPDATE conversations SET last_message_at = NOW() WHERE id = $1',
-      [conversationId]
-    );
-
-    const message = messageResult.rows[0];
-
-    // Emit real-time message via Socket.io
-    const io = req.app.get('io');
-    io.to(`user_${receiverId}`).emit('new_message', message);
-
-    res.json({ message, conversationId });
-  } catch (error) {
-    console.error('Send file message error:', error);
-    res.status(500).json({ error: 'Failed to send file' });
-  }
-});
-
-// ============================================================
-// MARK MESSAGES AS READ
-// ============================================================
-router.post('/mark-read', authenticateToken, [
-  body('conversationId').isUUID(),
-], validate, async (req, res) => {
-  try {
-    const { conversationId } = req.body;
-
-    await query(
-      `UPDATE messages SET read_at = NOW() 
-       WHERE conversation_id = $1 AND receiver_id = $2 AND read_at IS NULL`,
-      [conversationId, req.userId]
-    );
-
-    // Notify sender via socket
-    const io = req.app.get('io');
-    io.to(`conversation_${conversationId}`).emit('messages_read', {
-      conversationId,
-      readerId: req.userId
-    });
-
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Mark read error:', error);
-    res.status(500).json({ error: 'Failed to mark messages as read' });
-  }
-});
-
-// ============================================================
-// GET UNREAD COUNT
-// ============================================================
-router.get('/unread-count', authenticateToken, async (req, res) => {
-  try {
-    const result = await getOne(
-      `SELECT COUNT(*) as count FROM messages WHERE receiver_id = $1 AND read_at IS NULL`,
+    const result = await db.query(
+      'SELECT COUNT(*) FROM messages WHERE receiver_id = $1 AND read_at IS NULL',
       [req.userId]
     );
-
-    res.json({ unreadCount: parseInt(result.count) });
-  } catch (error) {
-    console.error('Get unread count error:', error);
+    res.json({ count: parseInt(result.rows[0].count) });
+  } catch (err) {
     res.status(500).json({ error: 'Failed to get unread count' });
-  }
-});
-
-// ============================================================
-// DELETE MESSAGE
-// ============================================================
-router.delete('/:id', authenticateToken, async (req, res) => {
-  try {
-    const messageId = req.params.id;
-
-    const result = await query(
-      `DELETE FROM messages WHERE id = $1 AND sender_id = $2 RETURNING id`,
-      [messageId, req.userId]
-    );
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({ error: 'Message not found' });
-    }
-
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Delete message error:', error);
-    res.status(500).json({ error: 'Failed to delete message' });
   }
 });
 

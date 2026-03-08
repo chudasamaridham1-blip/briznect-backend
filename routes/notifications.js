@@ -1,79 +1,49 @@
-/**
- * Notifications Routes
- */
-
 const express = require('express');
-const { query, getOne, getAll } = require('../config/database');
-const { authenticateToken } = require('./auth');
-
 const router = express.Router();
+const db = require('../config/database');
+const { authenticate } = require('../middleware/auth');
 
-// ============================================================
-// GET NOTIFICATIONS
-// ============================================================
-router.get('/', authenticateToken, async (req, res) => {
+// GET /api/notifications
+router.get('/', authenticate, async (req, res) => {
+  const { page = 1, unreadOnly } = req.query;
+  const limit = 20;
+  const offset = (page - 1) * limit;
   try {
-    const { page = 1, limit = 20, unreadOnly = false } = req.query;
-    const offset = (page - 1) * limit;
+    let where = 'WHERE user_id = $1';
+    if (unreadOnly === 'true') where += ' AND read_at IS NULL';
 
-    let queryText = 'SELECT * FROM notifications WHERE user_id = $1';
-    const params = [req.userId];
-
-    if (unreadOnly === 'true') {
-      queryText += ' AND read_at IS NULL';
-    }
-
-    queryText += ' ORDER BY created_at DESC LIMIT $2 OFFSET $3';
-    params.push(limit, offset);
-
-    const notifications = await getAll(queryText, params);
-
-    const unreadCount = await getOne(
-      'SELECT COUNT(*) as count FROM notifications WHERE user_id = $1 AND read_at IS NULL',
+    const result = await db.query(
+      `SELECT * FROM notifications ${where} ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
+      [req.userId, limit, offset]
+    );
+    const unreadCount = await db.query(
+      'SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read_at IS NULL',
       [req.userId]
     );
-
-    res.json({
-      notifications,
-      unreadCount: parseInt(unreadCount.count)
-    });
-  } catch (error) {
-    console.error('Get notifications error:', error);
+    const notifications = result.rows.map(n => ({
+      ...n,
+      read: !!n.read_at,
+      time: new Date(n.created_at).toLocaleDateString()
+    }));
+    res.json({ notifications, unreadCount: parseInt(unreadCount.rows[0].count) });
+  } catch (err) {
+    console.error(err);
     res.status(500).json({ error: 'Failed to get notifications' });
   }
 });
 
-// ============================================================
-// MARK AS READ
-// ============================================================
-router.post('/mark-read', authenticateToken, async (req, res) => {
+// POST /api/notifications/mark-read
+router.post('/mark-read', authenticate, async (req, res) => {
+  const { notificationIds } = req.body;
+  if (!notificationIds?.length) return res.status(400).json({ error: 'notificationIds required' });
   try {
-    const { notificationIds } = req.body;
-
-    if (notificationIds && notificationIds.length > 0) {
-      const ids = notificationIds.join("','");
-      await query(`UPDATE notifications SET read_at = NOW() WHERE id IN ('${ids}') AND user_id = $1`, [req.userId]);
-    } else {
-      await query('UPDATE notifications SET read_at = NOW() WHERE user_id = $1 AND read_at IS NULL', [req.userId]);
-    }
-
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Mark read error:', error);
-    res.status(500).json({ error: 'Failed to mark as read' });
-  }
-});
-
-// ============================================================
-// DELETE NOTIFICATION
-// ============================================================
-router.delete('/:id', authenticateToken, async (req, res) => {
-  try {
-    await query('DELETE FROM notifications WHERE id = $1 AND user_id = $2', [req.params.id, req.userId]);
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Delete notification error:', error);
-    res.status(500).json({ error: 'Failed to delete notification' });
+    await db.query(
+      'UPDATE notifications SET read_at = NOW() WHERE id = ANY($1::uuid[]) AND user_id = $2',
+      [notificationIds, req.userId]
+    );
+    res.json({ message: 'Marked as read' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to mark notifications as read' });
   }
 });
 
